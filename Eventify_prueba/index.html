@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVENTIFY - Plataforma de Eventos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="session.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo-titulo">
+            <div class="logo">E</div>
+            <div class="logo-text">EVENTIFY</div>
+        </div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#eventos">Eventos</a>
+            <a href="#como-funciona">¿Cómo funciona?</a>
+            <div id="userMenu" class="hidden">
+                <a href="#" id="dashboardLink">Mi Dashboard</a>
+                <a href="#" id="logoutLink">Cerrar Sesión</a>
+            </div>
+            <div id="authButtons">
+                <a href="login.html" class="btn btn-small">Iniciar Sesión</a>
+                <a href="registro.html" class="btn btn-small btn-secondary">Registrarse</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="inicio">
+            <h1>Encuentra los mejores eventos cerca de ti</h1>
+            <p>Conciertos, festivales, obras de teatro y mucho más. Compra tus boletos de forma segura y rápida.</p>
+            <div style="margin-top: 30px;">
+                <a href="#eventos" class="btn" style="margin-right: 15px;">Ver Eventos</a>
+                <a href="registro.html" class="btn btn-secondary">Regístrate Gratis</a>
+            </div>
+        </section>
+
+        <!-- Eventos Destacados -->
+        <section id="eventos" style="padding: 60px 0;">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="color: var(--primary-color); font-size: 2.5rem;">Eventos Destacados</h2>
+                <p style="color: var(--gray-medium); font-size: 1.2rem;">Descubre los eventos más populares</p>
+            </div>
+
+            <div class="product-grid">
+                <!-- Evento 1 -->
+                <div class="product-card">
+                    <div class="product-badge">Próximamente</div>
+                    <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Concierto Rock" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Festival de Rock 2024</h3>
+                        <p class="product-description">Los mejores grupos de rock nacional e internacional en un solo lugar.</p>
+                        <div class="product-price">$450 - $1,200 MXN</div>
+                        <button class="btn btn-small" onclick="comprarEntrada(1)">Comprar Entrada</button>
+                    </div>
+                </div>
+
+                <!-- Evento 2 -->
+                <div class="product-card">
+                    <div class="product-badge">Agotándose</div>
+                    <img src="https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Obra de Teatro" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Hamlet Moderno</h3>
+                        <p class="product-description">Adaptación contemporánea de la clásica obra de Shakespeare.</p>
+                        <div class="product-price">$300 - $800 MXN</div>
+                        <button class="btn btn-small" onclick="comprarEntrada(2)">Comprar Entrada</button>
+                    </div>
+                </div>
+
+                <!-- Evento 3 -->
+                <div class="product-card">
+                    <div class="product-badge">Nuevo</div>
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" 
+                         alt="Festival de Comida" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-title">Festival Gastronómico</h3>
+                        <p class="product-description">Los mejores chefs nacionales con degustaciones exclusivas.</p>
+                        <div class="product-price">$200 - $600 MXN</div>
+                        <button class="btn btn-small" onclick="comprarEntrada(3)">Comprar Entrada</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cómo funciona -->
+        <section id="como-funciona" style="background: var(--gray-light); padding: 60px 20px; border-radius: 12px; margin: 40px 0;">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="color: var(--primary-color); font-size: 2.5rem;">¿Cómo funciona?</h2>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px;">
+                <div style="text-align: center; padding: 20px;">
+                    <div style="background: var(--primary-color); color: white; width: 60px; height: 60px; line-height: 60px; border-radius: 50%; margin: 0 auto 20px; font-size: 24px;">1</div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Regístrate</h3>
+                    <p>Crea tu cuenta gratis en menos de 2 minutos.</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px;">
+                    <div style="background: var(--secondary-color); color: white; width: 60px; height: 60px; line-height: 60px; border-radius: 50%; margin: 0 auto 20px; font-size: 24px;">2</div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Explora Eventos</h3>
+                    <p>Encuentra eventos cerca de ti o de tus artistas favoritos.</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px;">
+                    <div style="background: var(--accent-color); color: white; width: 60px; height: 60px; line-height: 60px; border-radius: 50%; margin: 0 auto 20px; font-size: 24px;">3</div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Compra Boletos</h3>
+                    <p>Selecciona tus asientos y paga de forma segura.</p>
+                </div>
+
+                <div style="text-align: center; padding: 20px;">
+                    <div style="background: var(--success-color); color: white; width: 60px; height: 60px; line-height: 60px; border-radius: 50%; margin: 0 auto 20px; font-size: 24px;">4</div>
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Disfruta</h3>
+                    <p>Recibe tus boletos digitales y disfruta del evento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Para Artistas -->
+        <section style="padding: 60px 20px; text-align: center;">
+            <h2 style="color: var(--primary-color); font-size: 2.5rem; margin-bottom: 20px;">¿Eres Artista o Promotor?</h2>
+            <p style="font-size: 1.2rem; max-width: 800px; margin: 0 auto 30px; color: var(--gray-medium);">
+                Publica tus eventos, vende boletos y conecta con tu audiencia. Llega a miles de personas interesadas en eventos como el tuyo.
+            </p>
+            <a href="registro.html?tipo=artista" class="btn btn-warning" style="font-size: 1.1rem; padding: 15px 30px;">
+                Regístrate como Artista
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EVENTIFY</h3>
+                <p>Tu plataforma confiable para la compra de boletos de eventos. Más de 50,000 usuarios confían en nosotros.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="#inicio">Inicio</a>
+                <a href="#eventos">Eventos</a>
+                <a href="#como-funciona">¿Cómo funciona?</a>
+                <a href="login.html">Iniciar Sesión</a>
+                <a href="registro.html">Registrarse</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>📧 Email: info@eventify.com</p>
+                <p>📞 Teléfono: +52 55 1234 5678</p>
+                <p>📍 Dirección: Ciudad de México</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">YouTube</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EVENTIFY - Todos los derechos reservados | <a href="#" style="color: white;">Términos y Condiciones</a> | <a href="#" style="color: white;">Política de Privacidad</a></p>
+        </div>
+    </footer>
+
+    <script>
+        // Verificar sesión al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            verificarSesion();
+        });
+
+        // Función para verificar si hay sesión activa
+        function verificarSesion() {
+    const usuarioData = localStorage.getItem('eventify_usuario');
+    
+    if (usuarioData) {
+        const usuario = JSON.parse(usuarioData);
+        console.log('👤 Sesión activa:', usuario.nombre);
+        
+        // Mostrar menú de usuario
+        document.getElementById('authButtons').classList.add('hidden');
+        document.getElementById('userMenu').classList.remove('hidden');
+        
+        const dashboardLink = document.getElementById('dashboardLink');
+        const userNameSpan = document.getElementById('userName');
+        
+        if (userNameSpan) {
+            userNameSpan.textContent = usuario.nombre;
+        }
+        
+        // Configurar enlace según tipo
+        if (usuario.tipo_usuario === 'artista') {
+            dashboardLink.href = 'artista_dashboard.html';
+            dashboardLink.textContent = 'Panel Artista';
+        } else if (usuario.tipo_usuario === 'administrador') {
+            dashboardLink.href = 'admin_dashboard.html';
+            dashboardLink.textContent = 'Panel Admin';
+        } else {
+            dashboardLink.href = 'cliente_dashboard.html';
+            dashboardLink.textContent = 'Mi Perfil';
+        }
+        
+        // También actualizar logout
+        document.getElementById('logoutLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            localStorage.removeItem('eventify_usuario');
+            alert('Sesión cerrada');
+            window.location.reload();
+        });
+    } else {
+        console.log('🚫 No hay sesión activa');
+        // Mostrar botones de login/registro
+        document.getElementById('authButtons').classList.remove('hidden');
+        document.getElementById('userMenu').classList.add('hidden');
+    }
+}
+
+        // Función para cerrar sesión
+        document.getElementById('logoutLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            fetch('backend/logout.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Sesión cerrada correctamente');
+                        window.location.reload();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error cerrando sesión:', error);
+                });
+        });
+
+        // Función para comprar entrada (solo ejemplo)
+        function comprarEntrada(eventoId) {
+            // Primero verificar si está logueado
+            fetch('backend/verificar_sesion.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert(`Redirigiendo a compra del evento ${eventoId}`);
+                        // Aquí irías a la página de compra
+                    } else {
+                        alert('Debes iniciar sesión para comprar entradas');
+                        window.location.href = 'login.html?redirect=compra&evento=' + eventoId;
+                    }
+                });
+        }
+
+        // Detectar si hay parámetro de redirección en la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const fromLogin = urlParams.get('from_login');
+        
+        if (fromLogin === 'success') {
+            alert('¡Inicio de sesión exitoso! Bienvenido a EVENTIFY');
+            // Remover el parámetro de la URL sin recargar
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+
+        // Mostrar mensaje si viene de registro exitoso
+        const fromRegister = urlParams.get('from_register');
+        if (fromRegister === 'success') {
+            alert('¡Registro exitoso! Tu cuenta ha sido creada.');
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
+</body>
+</html>

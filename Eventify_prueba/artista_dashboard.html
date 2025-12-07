@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Artista - EVENTIFY</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="session.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo-titulo">
+            <div class="logo">E</div>
+            <div class="logo-text">EVENTIFY</div>
+        </div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <div class="user-info">
+                <span>Artista</span>
+                <a href="index.html" class="btn btn-small">Inicio</a>
+                <a href="#" id="logoutBtn" class="btn btn-small btn-danger">Cerrar Sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container" style="max-width: 800px;">
+            <h2 class="form-title">🎤 Panel de Artista</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: var(--gray-medium);">
+                Bienvenido al panel de artistas. Aquí puedes gestionar tus eventos.
+            </p>
+
+            <div class="dashboard">
+                <div class="dashboard-card">
+                    <h3>Mis Eventos</h3>
+                    <div class="number">0</div>
+                    <p>Publicados</p>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Total Vendido</h3>
+                    <div class="number">$0</div>
+                    <p>En ventas</p>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Seguidores</h3>
+                    <div class="number">0</div>
+                    <p>En EVENTIFY</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button onclick="crearEvento()" class="btn">➕ Crear Nuevo Evento</button>
+                <a href="index.html" class="btn btn-secondary" style="margin-left: 10px;">Ver Eventos</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const usuarioData = localStorage.getItem('eventify_usuario');
+        
+        if (!usuarioData) {
+            alert('No has iniciado sesión');
+            window.location.href = 'login.html';
+            return;
+        }
+        
+        const usuario = JSON.parse(usuarioData);
+        
+        // Verificar que sea artista
+        if (usuario.tipo_usuario !== 'artista') {
+            alert('Esta página es solo para artistas');
+            window.location.href = 'cliente_dashboard.html';
+        }
+        
+        console.log('🎤 Artista logueado:', usuario.nombre);
+        
+        // Logout
+        const logoutBtn = document.getElementById('logoutBtn');
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('eventify_usuario');
+                window.location.href = 'index.html';
+            });
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - EVENTIFY</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="session.js"></script>
+</head>
+<body>
+    <header>
+        <div class="logo-titulo">
+            <div class="logo">E</div>
+            <div class="logo-text">EVENTIFY</div>
+        </div>
+        <nav>
+            <a href="index.html">Inicio</a>
+            <a href="eventos.html">Eventos</a>
+            <div class="user-info">
+                <span id="userName">Cargando...</span>
+                <a href="index.html" class="btn btn-small">Volver al Inicio</a>
+                <a href="#" id="logoutBtn" class="btn btn-small btn-danger">Cerrar Sesión</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="form-container" style="max-width: 800px;">
+            <h2 class="form-title">Mi Perfil</h2>
+            
+            <div id="userData" style="margin-bottom: 30px;">
+                <div style="background: var(--gray-light); padding: 20px; border-radius: 8px;">
+                    <p><strong>Nombre:</strong> <span id="profileName">Cargando...</span></p>
+                    <p><strong>Email:</strong> <span id="profileEmail">Cargando...</span></p>
+                    <p><strong>Tipo de cuenta:</strong> <span id="profileType">Cliente</span></p>
+                </div>
+            </div>
+
+            <div class="dashboard">
+                <div class="dashboard-card">
+                    <h3>Mis Compras</h3>
+                    <div class="number" id="purchasesCount">0</div>
+                    <p style="margin-top: 10px;">Entradas adquiridas</p>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Eventos Guardados</h3>
+                    <div class="number" id="savedEvents">0</div>
+                    <p style="margin-top: 10px;">Por asistir</p>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3>Miembro desde</h3>
+                    <div class="number" id="memberSince">2024</div>
+                    <p style="margin-top: 10px;">Año de registro</p>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 40px; color: var(--primary-color);">Mis Boletos Próximos</h3>
+            <div id="ticketsList" style="margin-top: 20px;">
+                <p style="text-align: center; color: var(--gray-medium); padding: 30px;">
+                    No tienes boletos próximos. <a href="index.html#eventos" style="color: var(--primary-color);">¡Explora eventos!</a>
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="index.html" class="btn">Ver Eventos</a>
+                <button onclick="editarPerfil()" class="btn btn-secondary" style="margin-left: 10px;">Editar Perfil</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>EVENTIFY</h3>
+                <p>Tu plataforma confiable para la compra de boletos de eventos.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="index.html">Inicio</a>
+                <a href="eventos.html">Eventos</a>
+                <a href="cliente_dashboard.html">Mi Perfil</a>
+            </div>
+            <div class="footer-section">
+                <h3>Soporte</h3>
+                <p>Email: soporte@eventify.com</p>
+                <p>Teléfono: +52 55 1234 5678</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 EVENTIFY - Mi Perfil</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    if (!requireAuth()) return;
+    
+    const user = getCurrentUser();
+    
+    // Mostrar datos
+    document.getElementById('userName').textContent = user.nombre;
+    document.getElementById('profileName').textContent = user.nombre;
+    document.getElementById('profileEmail').textContent = user.email;
+    document.getElementById('profileType').textContent = 
+        user.tipo_usuario === 'artista' ? 'Artista' : 
+        user.tipo_usuario === 'administrador' ? 'Administrador' : 'Cliente';
+    
+    // Logout
+    document.getElementById('logoutBtn').addEventListener('click', function(e) {
+        e.preventDefault();
+        logout();
+    });
+});
+</script>
+</body>
+</html>
